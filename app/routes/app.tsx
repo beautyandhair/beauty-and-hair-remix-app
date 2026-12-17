@@ -26,6 +26,7 @@ export default function App() {
         </Link>
         <Link to="/app/colorGroups">Color Groups</Link>
          <Link to="/app/dataTables">Data Tables</Link>
+        <Link to="/app/laicy">Laicy switcher</Link>
       </NavMenu>
       <Outlet />
     </AppProvider>
