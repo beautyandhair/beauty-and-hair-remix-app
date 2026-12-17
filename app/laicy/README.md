@@ -5,6 +5,10 @@ standalone `vapi-assistant-switcher` Heroku app.
 
 - **Vapi**: shows the phone number's current assistant, lets staff pick another and
   submit. Server code: `vapi.server.ts`, page: `app/routes/app.laicy.tsx`.
+  A **Reason** is required for every switch except back to "Liacy" (normal hours).
+  Every switch is logged to the `LaicyChangeLog` table (`changeLog.server.ts`): time,
+  from/to assistant, reason, and the staff user ID (name and email only when the app
+  uses online access tokens).
 - **Gorgias phone system control** (optional): Phones On / Phones Off toggle that
   switches the Gorgias account's default business hours between 08:00–17:30 and
   08:00–08:01 America/Chicago. Code: `gorgias/` + `app/routes/api.laicy.gorgias.ts`.
