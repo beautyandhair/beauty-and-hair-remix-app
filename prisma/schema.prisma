@@ -62,3 +62,21 @@ model VendorColor {
 model VendorColorTag {
   name          String    @id
 }
+
+// Audit log for the Laicy switcher page (app/routes/app.laicy.tsx).
+model LaicyChangeLog {
+  id                Int      @id @default(autoincrement())
+  changedAt         DateTime @default(now())
+  shop              String
+  phoneNumberId     String
+  fromAssistantId   String?
+  fromAssistantName String?
+  toAssistantId     String
+  toAssistantName   String
+  reason            String?
+  staffUserId       BigInt?
+  staffName         String?
+  staffEmail        String?
+
+  @@index([changedAt(sort: Desc)])
+}
